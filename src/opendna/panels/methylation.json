@@ -64,9 +64,9 @@
       "variant_name": "Secretor",
       "description": "Secretor status — controls whether B12-binding glycoproteins are secreted into gut. Non-secretors have higher serum B12 but may absorb less.",
       "interpretations": {
-        "AA": {"tier": "normal", "note": "Secretor — standard B12 absorption."},
-        "AG": {"tier": "normal", "note": "Heterozygous secretor."},
-        "GG": {"tier": "warning", "note": "Non-secretor — may need higher dietary B12."}
+        "AA": {"tier": "normal", "note": "Likely non-secretor (tag SNP) — tends to show higher serum B12."},
+        "AG": {"tier": "normal", "note": "Heterozygous — likely secretor."},
+        "GG": {"tier": "normal", "note": "Likely secretor (tag SNP) — tends to show slightly lower serum B12."}
       }
     },
     {

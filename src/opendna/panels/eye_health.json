@@ -31,9 +31,9 @@
       "variant_name": "R102G",
       "description": "Complement C3 variant associated with advanced AMD risk in multiple cohorts.",
       "interpretations": {
-        "CC": {"tier": "normal", "note": "No common C3 AMD risk allele detected at this site."},
+        "CC": {"tier": "risk", "note": "Two C3 risk alleles are present. This is a stronger complement-pathway AMD signal."},
         "CG": {"tier": "warning", "note": "One C3 risk allele is present. This modestly raises common AMD susceptibility."},
-        "GG": {"tier": "risk", "note": "Two C3 risk alleles are present. This is a stronger complement-pathway AMD signal."}
+        "GG": {"tier": "normal", "note": "No common C3 AMD risk allele detected at this site."}
       }
     }
   ]

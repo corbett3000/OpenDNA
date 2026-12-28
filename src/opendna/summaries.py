@@ -474,7 +474,7 @@ def _dpyd_insight(rsid_map: dict[str, Finding]) -> DerivedInsight | None:
 
     star2a_count = _variant_count(star2a, "A")
     star13_count = _variant_count(star13, "G")
-    c2846_count = _variant_count(c2846, "T")
+    c2846_count = _variant_count(c2846, "A")
     hapb3_count = _variant_count(hapb3, "A")
     counts = [
         count
@@ -736,7 +736,7 @@ def _amd_insight(rsid_map: dict[str, Finding]) -> DerivedInsight | None:
     c3 = rsid_map.get("rs2230199")
     cfh_count = _variant_count(cfh, "C")
     arms2_count = _variant_count(arms2, "T")
-    c3_count = _variant_count(c3, "G")
+    c3_count = _variant_count(c3, "C")
     counts = [count for count in (cfh_count, arms2_count, c3_count) if count is not None]
     if not counts:
         return None

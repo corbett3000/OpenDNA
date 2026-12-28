@@ -119,9 +119,9 @@
       "variant_name": "c.2846A>T",
       "description": "Clinically actionable DPYD decreased-function variant associated with fluoropyrimidine toxicity.",
       "interpretations": {
-        "AA": {"tier": "normal", "note": "No DPYD c.2846A>T variant detected at this site."},
+        "AA": {"tier": "risk", "note": "Two DPYD c.2846A>T risk alleles present — strongest common toxicity signal at this site."},
         "AT": {"tier": "risk", "note": "Actionable DPYD toxicity variant present — standard 5-FU or capecitabine doses can be unsafe."},
-        "TT": {"tier": "risk", "note": "Two DPYD c.2846A>T risk alleles present — strongest common toxicity signal at this site."}
+        "TT": {"tier": "normal", "note": "No DPYD c.2846A>T variant detected at this site."}
       }
     },
     {
@@ -141,9 +141,9 @@
       "variant_name": "*3C",
       "description": "Thiopurine metabolism — azathioprine, 6-MP, 6-TG. Poor metabolizers face severe bone marrow toxicity at standard doses.",
       "interpretations": {
-        "TT": {"tier": "risk", "note": "Poor metabolizer — standard thiopurine doses can cause fatal myelosuppression. Requires dose reduction or alternative therapy."},
+        "TT": {"tier": "normal", "note": "Normal metabolizer."},
         "CT": {"tier": "warning", "note": "Intermediate metabolizer — 30-70% dose reduction typical."},
-        "CC": {"tier": "normal", "note": "Normal metabolizer."}
+        "CC": {"tier": "risk", "note": "Poor metabolizer — standard thiopurine doses can cause fatal myelosuppression. Requires dose reduction or alternative therapy."}
       }
     },
     {
@@ -152,9 +152,9 @@
       "variant_name": "*3",
       "description": "Tacrolimus, some statins. Expressors need higher doses than non-expressors.",
       "interpretations": {
-        "TT": {"tier": "normal", "note": "Non-expressor (common in European ancestry) — standard dosing."},
+        "TT": {"tier": "warning", "note": "Expresser — higher tacrolimus doses needed."},
         "CT": {"tier": "warning", "note": "Intermediate expresser — dose adjustment may be needed."},
-        "CC": {"tier": "warning", "note": "Expresser — higher tacrolimus doses needed."}
+        "CC": {"tier": "normal", "note": "Non-expressor (common in European ancestry) — standard dosing."}
       }
     }
   ]

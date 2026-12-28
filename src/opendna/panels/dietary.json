@@ -64,9 +64,9 @@
       "variant_name": "Bitter taste (PTC)",
       "description": "Detects bitter thiourea compounds in cruciferous vegetables.",
       "interpretations": {
-        "CC": {"tier": "normal", "note": "Taster — may dislike Brussels sprouts, broccoli."},
+        "CC": {"tier": "normal", "note": "Non-taster — less sensitivity to bitter compounds."},
         "CG": {"tier": "normal", "note": "Intermediate."},
-        "GG": {"tier": "normal", "note": "Non-taster — less sensitivity to bitter compounds."}
+        "GG": {"tier": "normal", "note": "Taster — may dislike Brussels sprouts, broccoli."}
       }
     }
   ]
