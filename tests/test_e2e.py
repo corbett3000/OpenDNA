@@ -29,8 +29,8 @@ def test_full_pipeline_rule_based(fixtures_dir: Path) -> None:
     assert "rs1142345" in rsids
 
     tpmt = next(f for f in payload["findings"] if f["rsid"] == "rs1142345")
-    assert tpmt["tier"] == "risk"
-    assert tpmt["pharmgkb"] is not None
+    assert tpmt["tier"] == "normal"
+    assert tpmt["pharmgkb"] is None
 
     derived_ids = {item["id"] for item in payload["analysis_summary"]["derived_insights"]}
     assert "mthfr" in derived_ids

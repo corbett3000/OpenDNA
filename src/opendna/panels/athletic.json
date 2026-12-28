@@ -39,12 +39,12 @@
     {
       "rsid": "rs12722",
       "gene": "COL5A1",
-      "variant_name": "Tendon flexibility",
-      "description": "Type V collagen; variants influence tendon/ligament stiffness and soft-tissue injury risk.",
+      "variant_name": "BstUI RFLP",
+      "description": "Type V collagen; the T allele is the injury-associated allele for tendon and ligament injuries in European-ancestry cohorts.",
       "interpretations": {
-        "CC": {"tier": "warning", "note": "Stiffer tendons — higher rupture risk at extremes."},
-        "CT": {"tier": "normal", "note": "Mixed."},
-        "TT": {"tier": "normal", "note": "More compliant tendons."}
+        "CC": {"tier": "normal", "note": "Lower reported tendon and ligament injury risk in European-ancestry cohorts."},
+        "CT": {"tier": "normal", "note": "Intermediate."},
+        "TT": {"tier": "warning", "note": "Higher reported tendon and ligament injury risk in European-ancestry cohorts; no association reported in Asian cohorts."}
       }
     },
     {

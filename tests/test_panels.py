@@ -72,3 +72,16 @@ def test_snp_interpretations_are_indexed_by_genotype() -> None:
     mthfr = next(s for s in panels["methylation"].snps if s.rsid == "rs1801133")
     assert "CC" in mthfr.interpretations
     assert mthfr.interpretations["CC"].tier in {"normal", "warning", "risk"}
+
+
+def test_col5a1_direction_matches_the_literature() -> None:
+    """rs12722 T is the injury-associated allele; CC is the lower-risk genotype.
+
+    Meta-analyses in European-ancestry cohorts report TT as the risk genotype
+    (Sports Med Open 2018; Oncotarget 2017), with CC protective in the original
+    Australian case-control study. This is a direction error, not a strand one:
+    both alleles match the panel keys either way.
+    """
+    snp = next(s for p in load_panels() for s in p.snps if s.rsid == "rs12722")
+    assert snp.interpretations["CC"].tier == "normal"
+    assert snp.interpretations["TT"].tier == "warning"
