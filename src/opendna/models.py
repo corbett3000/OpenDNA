@@ -72,6 +72,7 @@ class SourceFileInfo(BaseModel):
     duplicate_rsid_count: int = 0
     no_call_count: int = 0
     ambiguous_call_count: int = 0
+    vendor_internal_id_count: int = 0
     comment_line_count: int = 0
     chromosome_labels: list[str] = Field(default_factory=list)
     blind_spots: list[str] = Field(default_factory=list)

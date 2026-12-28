@@ -80,3 +80,30 @@ def test_report_chat_endpoint_with_mocked_llm() -> None:
     call_kwargs = mock_get.return_value.answer_question.call_args.kwargs
     assert call_kwargs["question"] == "Anything about COMT?"
     assert call_kwargs["history"][0].content == "Start with the basics."
+
+
+def test_ancestrydna_homozygote_is_not_downgraded_to_a_carrier(fixtures_dir: Path) -> None:
+    """End-to-end guard for the allele-column split.
+
+    The fixture is HFE C282Y homozygous. Reading allele1 alone yields "A", which
+    the composite counts as a single copy and reports as a carrier instead of the
+    highest-risk common hemochromatosis pattern.
+    """
+    client = TestClient(app)
+    resp = client.post("/api/analyze", json={
+        "file_path": str(fixtures_dir / "ancestrydna_sample.txt"),
+        "selected_panels": None,
+    })
+    assert resp.status_code == 200
+    payload = resp.json()["report_json"]
+
+    c282y = next(f for f in payload["findings"] if f["rsid"] == "rs1800562")
+    assert c282y["genotype"] == "AA"
+    assert c282y["tier"] == "risk"
+
+    hfe = next(
+        item for item in payload["analysis_summary"]["derived_insights"]
+        if item["id"] == "hfe"
+    )
+    assert hfe["tier"] == "risk"
+    assert "C282Y homozygous" in hfe["summary"]
