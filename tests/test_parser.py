@@ -61,3 +61,59 @@ def test_parse_source_file_tracks_duplicates_and_ambiguous_calls(tmp_path: Path)
     assert parsed.source.duplicate_rsid_count == 1
     assert parsed.source.ambiguous_call_count == 1
     assert parsed.source.malformed_row_count == 1
+
+
+def test_ancestrydna_split_allele_columns_are_joined(fixtures_dir: Path) -> None:
+    """AncestryDNA splits the genotype across allele1 / allele2.
+
+    Reading only the first of those columns turns a heterozygote into a single
+    letter and makes a homozygote look like one copy, so this is the row layout
+    that matters most to get right.
+    """
+    result = parse_source_file(fixtures_dir / "ancestrydna_sample.txt")
+    assert result.genotypes["rs6025"] == "CT"
+    assert result.genotypes["rs1800562"] == "AA"
+    assert result.source.vendor == "AncestryDNA"
+    assert result.source.build == "GRCh37"
+    assert result.source.malformed_row_count == 0
+
+
+def test_ancestrydna_zero_zero_is_a_no_call(fixtures_dir: Path) -> None:
+    result = parse_source_file(fixtures_dir / "ancestrydna_sample.txt")
+    assert result.genotypes["rs9999"] == "00"
+    assert result.source.no_call_count == 1
+
+
+def test_myheritage_quoted_csv_is_parsed(fixtures_dir: Path) -> None:
+    result = parse_source_file(fixtures_dir / "myheritage_sample.csv")
+    assert result.genotypes["rs1801133"] == "CT"
+    assert result.genotypes["rs4680"] == "GG"
+    assert result.source.vendor == "MyHeritage"
+    assert result.source.build == "GRCh37"  # declared as "##reference=build37"
+    assert result.source.malformed_row_count == 0  # the RSID,... header is not a bad row
+
+
+def test_ftdna_unquoted_csv_is_parsed(fixtures_dir: Path) -> None:
+    result = parse_source_file(fixtures_dir / "ftdna_sample.csv")
+    assert result.genotypes["rs6025"] == "CC"
+    assert result.source.unique_rsid_count == 3
+    assert result.source.malformed_row_count == 0
+
+
+def test_vendor_internal_ids_are_not_reported_as_malformed(tmp_path: Path) -> None:
+    """23andMe ships tens of thousands of "i" markers; they are not corrupt rows."""
+    path = tmp_path / "dna.txt"
+    path.write_text(
+        "# 23andMe\n# build 37\nrs1801133\t1\t11856378\tCT\ni6000001\t1\t2\tGG\n@@bad\trow\n"
+    )
+    result = parse_source_file(path)
+    assert result.source.vendor_internal_id_count == 1
+    assert result.source.malformed_row_count == 1
+    assert "vendor-internal-ids" in {issue.code for issue in result.source.issues}
+
+
+def test_tab_separated_files_still_parse_unchanged(fixtures_dir: Path) -> None:
+    result = parse_source_file(fixtures_dir / "sample_23andme.txt")
+    assert result.genotypes["rs1801133"] == "CT"
+    assert result.genotypes["rs9999"] == "--"
+    assert result.source.vendor == "23andMe"

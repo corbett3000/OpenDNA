@@ -59,7 +59,7 @@ This is the whole trust claim; read it carefully:
 | **MyHeritage** | Manage DNA kits → three-dot menu → Download raw DNA data. |
 | **FTDNA** | myFTDNA → Data Download → Build 37 Raw Data Concatenated. |
 
-OpenDNA expects a tab-separated file with columns `rsid`, `chromosome`, `position`, `genotype`. All four services above produce this format directly (or inside a zip — just extract the `.txt` first).
+OpenDNA reads the raw export of each service above: tab- or comma-separated, with the genotype in one `genotype` / `RESULT` column or split across AncestryDNA's `allele1` / `allele2` columns. Downloads arrive inside a zip — extract the `.txt` or `.csv` first.
 
 ---
 

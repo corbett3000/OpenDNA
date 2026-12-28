@@ -1,0 +1,11 @@
+##fileformat=MyHeritage
+##format=MHv1.0
+##reference=build37
+#
+# MyHeritage DNA raw data.
+# The genotype is reported on the forward (+) strand with respect to build 37.
+RSID,CHROMOSOME,POSITION,RESULT
+"rs4477212","1","82154","AA"
+"rs1801133","1","11856378","CT"
+"rs4680","22","19951271","GG"
+"rs1142345","6","18138997","TT"
